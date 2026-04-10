@@ -1,23 +1,37 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import "./App.css";
+import AddGoal from "./components/AddGoal";
+import GoalList from "./components/GoalList";
 
 function App() {
+  const [goals, setGoals] = useState([]);
+
+  const addGoal = (text) => {
+    const newGoal = {
+      id: Date.now(),
+      text,
+      done: false,
+    };
+    setGoals([...goals, newGoal]);
+  };
+
+  const markDone = (id) => {
+    setGoals(
+      goals.map((goal) =>
+        goal.id === id ? { ...goal, done: !goal.done } : goal,
+      ),
+    );
+  };
+
+  const deleteGoal = (id) => {
+    setGoals(goals.filter((goal) => goal.id !== id));
+  };
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <h1>Goal Manager</h1>
+      <AddGoal onAddGoal={addGoal} />
+      <GoalList goals={goals} onMarkDone={markDone} onDelete={deleteGoal} />
     </div>
   );
 }
